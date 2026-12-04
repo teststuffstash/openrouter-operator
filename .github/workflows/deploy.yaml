@@ -29,6 +29,9 @@ env:
 jobs:
   deploy:
     runs-on: homelab-ephemeral
+    # Master-only: the App key pair is a secret of this repo's `release` environment
+    # (homelab tofu/github/actions_secrets.tf).
+    environment: release
     permissions:
       contents: read
       packages: write # push image + chart to ghcr via GITHUB_TOKEN
